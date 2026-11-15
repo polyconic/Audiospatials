@@ -112,11 +112,15 @@ const ARTISTS = [
     },
     {
         slug: 'canary',
-        description: 'Canary is a singer and songwriter based in Santa Cruz.',
+        description: 'Canary (Marie Smith) is a singer and songwriter based in Santa Cruz.',
         name: 'Canary',
         photo: 'canary-5.webp',
+        bio: [
+            'Canary (Marie Smith) is a singer and songwriter based in Santa Cruz.',
+        ],
         listen: [
-            { kind: 'spotify', url: 'https://open.spotify.com/track/3sCwz65jI7B7WFCzaVsoIw', title: 'gentle', sub: 'New single' },
+            { kind: 'spotify', url: 'https://open.spotify.com/track/6TScGgwFhYTpp1AD2iz7QQ', title: 'Dragonfly', sub: 'New single' },
+            { kind: 'spotify', url: 'https://open.spotify.com/track/3sCwz65jI7B7WFCzaVsoIw', title: 'gentle', sub: 'Single' },
             { kind: 'youtube', url: 'https://www.youtube.com/watch?v=5LAzm3qv7Lk', title: 'Dragonfly' },
         ],
         links: [
