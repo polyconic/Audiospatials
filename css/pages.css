@@ -226,9 +226,11 @@ section.cover { --navh: 49px; display: grid; grid-template-columns: 60% 40%;
 .more .players { margin: 0 auto; text-align: left; }
 .more .note { margin-left: auto; margin-right: auto; }
 
+/* an artist's releases: three across like the music page, centered (flex), so any count
+   sits in the middle and a short last row centers itself. label centered over them */
+section:has(> .tiles.own) > .label { text-align: center; }
 /* four releases, two by two */
-.tiles.cube { grid-template-columns: repeat(2, 1fr); max-width: 760px; margin-left: auto; margin-right: auto; }
-section:has(> .tiles.cube) > .label { text-align: center; }
+.tiles.centered.cube { --cols: 2; max-width: 760px; margin-left: auto; margin-right: auto; }
 
 /* one photo goes full width */
 .photos:has(> img:only-child) { columns: 1; }

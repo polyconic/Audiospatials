@@ -239,7 +239,7 @@ function artistPage(a) {
         const own = releasesBy(a.releases);
         if (own.length) body.push(`    <section>
         <p class="label">Releases</p>
-        <div class="tiles${own.length === 4 ? ' cube' : ''}">
+        <div class="tiles centered third own${own.length === 4 ? ' cube' : ''}">
             ${own.map(releaseTile).join('\n            ')}
         </div>
     </section>`);
