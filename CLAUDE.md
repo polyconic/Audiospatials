@@ -46,16 +46,14 @@ branch". The deployed site leaves out `tools/`, `.github/`, `CLAUDE.md` and
 
 ## Shared with Visuospatials
 
-`css/base.css`, `js/geo.js` and `js/nav.js` are copied from
-`~/Documents/GitHub/visuospatials` (there they sit at the root), unchanged except
-one glyph and one fix in `arrive()` (2026-11-08: each word's letters go in a `.word` nowrap span, styled in `base.css`, since the letters are inline-blocks and a line could break mid-word, "PRODUCTION & M / IXING"; Visuospatials doesn't have it). The glyph: **the D** was fixed here on 2026-09-27 — its bowl was centred inside
-the bar, so the bar's corners stuck out past the curve. Visuospatials never
-draws a D, so it still has the old one; carry the fix over if it ever does.
-And **page transitions** (2026-10-07, Greg: "smoother"): the old page fades out in 0.22s, the new one fades in over 0.5s while rising 10px, starting at 0.16s; the bar and corner marks carry `view-transition-name`s so they hold still across pages. Visuospatials still has the plain fade. And **the bottom bar on phones** (2026-09-27): `.exit` pads by
-`env(safe-area-inset-bottom)` and paints `--bg` below itself (`.exit::after`),
-with `viewport-fit=cover` on every page (and in the build's artist template),
-so the page can't show between the bar and the screen edge while Safari's
-toolbar slides; the corner marks keep clear of a landscape notch the same way. Read that repo's CLAUDE.md for the geometric alphabet, the
+Since 2026-11-16 visuospatials.com looks the same as this site (Gregor asked
+for it, loading screen included): `css/base.css`, `css/theme.css`,
+`js/geo.js`, `js/nav.js`, `js/menu.js` and `js/theme.js` are copied there
+(at its root) as they are, changed only where the name appears (the loading
+screen's word, its `vs-theme` / `vs-loaded` keys), and its `pages.css` is the
+part of `css/pages.css` it uses (top nav, phone menu, titles, footer, scroll
+effects). **When one of these changes here, copy it to
+`~/Local Desktop/GitHub/visuospatials` too.** Read that repo's CLAUDE.md for the geometric alphabet, the
 corner marks, the exit bar, view transitions and prerendering — all the same
 here. If one of these changes there, copy it over.
 
