@@ -9,6 +9,7 @@
    - artists.html     the grid          } only between the <!-- build:x --> and
    - music.html       releases, videos  } <!-- /build:x --> markers, everything
    - studio.html      recent work       } else on those pages is by hand
+   - links.html       link in bio rows  }
    - index.html       artists list, photo reel, "out now" line, hidden summary, search engine data
    - sitemap.xml, llms.txt
    run it after changing anything in content/. github runs it on every push */
@@ -32,8 +33,8 @@ const ctx = {};
 vm.createContext(ctx);
 for (const f of ['content/site.js', 'content/artists.js', 'content/music.js'])
     vm.runInContext(read(f) + '\n;globalThis.__x = { ...globalThis.__x, ' +
-        { 'content/site.js': 'SITE', 'content/artists.js': 'ARTISTS', 'content/music.js': 'RELEASES, STUDIO_ORDER, VIDEOS' }[f] + ' };', ctx);
-const { SITE, ARTISTS, RELEASES, STUDIO_ORDER, VIDEOS } = ctx.__x;
+        { 'content/site.js': 'SITE', 'content/artists.js': 'ARTISTS', 'content/music.js': 'RELEASES, STUDIO_ORDER, LINKS, VIDEOS' }[f] + ' };', ctx);
+const { SITE, ARTISTS, RELEASES, STUDIO_ORDER, LINKS, VIDEOS } = ctx.__x;
 
 const esc = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 const abs = p => SITE.url + p;
@@ -329,6 +330,23 @@ const videoPlayers = VIDEOS.map(v => '        ' + player({ kind: 'youtube', url:
 const work = STUDIO_ORDER.map(t => RELEASES.find(r => r.title === t)).filter(r => r && r.credit).map(r =>
     `            <li><a class="row" href="${esc(r.url)}" target="_blank" rel="noopener"><span class="who">${cover(r, ' class="cover"').replace(/ srcset="[^"]*" sizes="[^"]*"/, '')}<span class="n"><span class="title">${esc(r.title)}</span><small class="label">${esc(r.artist)}</small></span></span><span class="u">${esc(r.credit)}</span></a></li>`).join('\n');
 
+// the link in bio page (/links). each row carries its address on every platform it's on, the
+// picker at the top swaps which one it opens (script in links.html). without js it's the release's url
+const PLATFORMS = [['spotify', 'Spotify'], ['apple', 'Apple Music'], ['youtube', 'YouTube'], ['tidal', 'TIDAL']];
+const bioLinks = LINKS.map(t => {
+    const r = RELEASES.find(r => r.title === t);
+    if (!r) throw new Error(`LINKS in content/music.js: no release called "${t}"`);
+    const src = ['xs/', 'sm/', ''].map(d => '/img/releases/' + d + r.cover).find(f => exists(f.slice(1)));
+    const on = { ...(/open\.spotify\.com/.test(r.url) && { spotify: r.url }), ...r.on };
+    const there = PLATFORMS.filter(([k]) => on[k]);
+    const data = there.map(([k]) => ` data-${k}="${esc(on[k])}"`).join('');
+    // the row opens the picked platform, the dropdown beside it has all of them (works without js)
+    return `            <li><a class="row" href="${esc(r.url)}"${data} rel="noopener"><img src="${src}" width="480" height="480" alt="" decoding="async"><span class="n"><span class="title">${esc(r.title)}</span><small class="label">${esc(r.artist)}</small></span></a>` +
+        `<details class="drop"><summary aria-label="${esc('Where to listen to ' + r.title)}"><span class="u">${on.spotify ? 'Spotify' : 'Listen'}</span></summary>` +
+        `<div class="menu">${there.map(([k, name]) => `<a href="${esc(on[k])}" rel="noopener">${name}</a>`).join('')}</div></details></li>`;
+}).join('\n');
+const picker = PLATFORMS.map(([k, name], i) => `            <button type="button" data-on="${k}" aria-pressed="${!i}">${name}</button>`).join('\n');
+
 const orgLD = ld({
     '@type': 'Organization',
     name: SITE.name,
@@ -376,6 +394,8 @@ fill('music.html', 'releases', onMusic.map(r => '        ' + releaseTile(r)).joi
 fill('music.html', 'videos', videoPlayers);
 fill('music.html', 'jsonld', musicLD);
 fill('studio.html', 'work', work);
+fill('links.html', 'links', bioLinks);
+fill('links.html', 'picker', picker);
 fill('index.html', 'summary', summary);
 fill('index.html', 'jsonld', orgLD);
 

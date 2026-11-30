@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>Links &mdash; Audiospatials</title>
+    <link rel="icon" type="image/png" href="/assets/favicon.png">
+    <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+    <link rel="canonical" href="https://audiospatials.com/links">
+    <meta name="description" content="Listen to the latest from Audiospatials.">
+    <meta name="robots" content="noindex">
+    <meta name="theme-color" content="#0a0a0a">
+    <meta property="og:title" content="Links — Audiospatials">
+    <meta property="og:description" content="Listen to the latest from Audiospatials.">
+    <meta property="og:image" content="https://audiospatials.com/assets/share/audiospatials.jpg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:type" content="image/jpeg">
+    <meta property="og:image:alt" content="audiospatials">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://audiospatials.com/links">
+    <meta name="twitter:card" content="summary_large_image">
+    <link rel="stylesheet" href="/css/base.css">
+    <link rel="stylesheet" href="/css/theme.css">
+    <script src="/js/theme.js"></script>
+    <link rel="stylesheet" href="/css/pages.css">
+    <style>
+        /* same rows as studio's recent work with bigger covers. tapping a row opens the picked platform */
+        .links { margin-top: clamp(30px, 6vh, 60px); }
+        .links .rows li { position: relative; display: flex; align-items: center; }
+        .links .row { flex: 1; min-width: 0; align-items: center; justify-content: flex-start; gap: clamp(16px, 2.4vw, 28px); padding: 14px 0; }
+        .links .row img { width: clamp(84px, 12vw, 120px); height: auto; aspect-ratio: 1; flex: none; object-fit: cover; background: var(--rule); }
+        .links .n { display: flex; flex-direction: column; gap: 7px; min-width: 0; }
+        .links .title { font-size: clamp(19px, 2.4vw, 26px); font-weight: 700; letter-spacing: -0.02em; line-height: 1.1; }
+        .links small { line-height: 1.5; color: inherit; }
+
+        /* the switch above the rows. the one picked is filled in */
+        .switch[hidden] { display: none; }
+        .switch { max-width: 760px; margin-bottom: 26px; }
+        .switch .label { display: block; margin-bottom: 12px; }
+        .picker { display: flex; border: 1px solid var(--fg); }
+        .picker button { appearance: none; flex: 1 1 auto; border: 0; border-radius: 0; background: none; padding: 13px 6px; cursor: pointer; color: var(--fg);
+                         font: 500 11px/16px var(--sans); letter-spacing: 0.14em; text-transform: uppercase; white-space: nowrap;
+                         transition: color 0.2s, background 0.2s; }
+        .picker button + button { border-left: 1px solid var(--fg); }
+        .picker button[aria-pressed="true"] { background: var(--fg); color: var(--bg); }
+        @media (hover: hover) { .picker button[aria-pressed="false"]:hover { color: var(--sig); } }
+
+        /* the dropdown on each row */
+        .drop { flex: none; }
+        .drop summary { list-style: none; cursor: pointer; display: flex; align-items: center; gap: 9px; min-height: 44px; padding: 0 12px;
+                        border: 1px solid var(--faint); transition: color 0.2s, border-color 0.2s; }
+        .drop summary::-webkit-details-marker { display: none; }
+        .drop summary::after { content: ""; width: 9px; height: 6px; flex: none; background: currentColor; clip-path: polygon(0 0, 100% 0, 50% 100%); }
+        .drop[open] summary { border-color: var(--fg); }
+        .drop[open] summary::after { transform: scaleY(-1); }
+        .drop .u { color: inherit; }
+        .drop .menu { position: absolute; z-index: 5; right: 0; top: calc(50% + 21px); min-width: 170px; background: var(--bg); border: 1px solid var(--fg); }
+        .drop .menu a { display: block; padding: 14px 16px; color: var(--fg); text-decoration: none;
+                        font-size: 11px; line-height: 16px; letter-spacing: 0.14em; text-transform: uppercase; transition: color 0.2s; }
+        .drop .menu a + a { border-top: 1px solid var(--rule); }
+        .drop .menu a:focus-visible { outline-offset: -3px; color: var(--sig); }
+        @media (hover: hover) { .drop summary:hover, .drop .menu a:hover { color: var(--sig); } }
+
+        @media (max-width: 560px) {
+            .picker button { font-size: 10px; letter-spacing: 0.08em; }
+            .links .row { flex-direction: row; gap: 14px; }
+            .links .row img { width: 72px; }
+            .links .title { font-size: 18px; }
+            .links small { font-size: 10px; letter-spacing: 0.1em; }
+            .drop summary { padding: 0 9px; gap: 7px; }
+            .drop .u { letter-spacing: 0.06em; font-size: 10px; white-space: nowrap; }
+        }
+        /* the smallest phones: room for "apple music" beside WOLFMANWOOF */
+        @media (max-width: 360px) {
+            .picker button { padding: 13px 3px; letter-spacing: 0.04em; }
+            .links .row { gap: 10px; }
+            .links .row img { width: 54px; }
+            .links .title { font-size: 16px; }
+            .links small { letter-spacing: 0.02em; }
+            .drop summary { padding: 0 7px; gap: 5px; }
+            .drop .u { letter-spacing: 0; }
+        }
+    </style>
+</head>
+<body>
+<div class="corner">
+<a class="mailmark" href="mailto:hello@audiospatials.com?subject=Audiospatials" aria-label="Email">
+<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 5H4L12 11.6 20 5H22V19H2Z"/></svg>
+</a>
+</div>
+<a class="backmark" href="/" aria-label="Back"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12 12 4.5V10H21V14H12V19.5Z"/></svg></a>
+<a class="homemark" href="/" aria-label="Front page"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 22 11.5H19V21H13.8V15H10.2V21H5V11.5H2Z"/></svg></a>
+<div class="wrap">
+    <h1 data-arrive>Listen<em>.</em></h1>
+
+    <section class="links">
+        <div class="switch" hidden>
+        <span class="label" id="where">Choose where you listen</span>
+        <div class="picker" role="group" aria-labelledby="where">
+<!-- build:picker -->
+            <button type="button" data-on="spotify" aria-pressed="true">Spotify</button>
+            <button type="button" data-on="apple" aria-pressed="false">Apple Music</button>
+            <button type="button" data-on="youtube" aria-pressed="false">YouTube</button>
+            <button type="button" data-on="tidal" aria-pressed="false">TIDAL</button>
+<!-- /build:picker -->
+        </div>
+        </div>
+        <ul class="rows">
+<!-- build:links -->
+            <li><a class="row" href="https://open.spotify.com/track/3sCwz65jI7B7WFCzaVsoIw" data-spotify="https://open.spotify.com/track/3sCwz65jI7B7WFCzaVsoIw" data-apple="https://music.apple.com/us/album/gentle/6828240334" data-youtube="https://www.youtube.com/watch?v=jBNy-fP31jk" data-tidal="https://tidal.com/track/574110951" rel="noopener"><img src="/img/releases/xs/gentle.webp" width="480" height="480" alt="" decoding="async"><span class="n"><span class="title">gentle</span><small class="label">CANARY</small></span></a><details class="drop"><summary aria-label="Where to listen to gentle"><span class="u">Spotify</span></summary><div class="menu"><a href="https://open.spotify.com/track/3sCwz65jI7B7WFCzaVsoIw" rel="noopener">Spotify</a><a href="https://music.apple.com/us/album/gentle/6828240334" rel="noopener">Apple Music</a><a href="https://www.youtube.com/watch?v=jBNy-fP31jk" rel="noopener">YouTube</a><a href="https://tidal.com/track/574110951" rel="noopener">TIDAL</a></div></details></li>
+            <li><a class="row" href="https://open.spotify.com/track/6TScGgwFhYTpp1AD2iz7QQ" data-spotify="https://open.spotify.com/track/6TScGgwFhYTpp1AD2iz7QQ" data-apple="https://music.apple.com/us/album/dragonfly/6830450858" data-youtube="https://www.youtube.com/watch?v=5LAzm3qv7Lk" data-tidal="https://tidal.com/track/575828909" rel="noopener"><img src="/img/releases/xs/dragonfly.webp" width="480" height="480" alt="" decoding="async"><span class="n"><span class="title">Dragonfly</span><small class="label">CANARY</small></span></a><details class="drop"><summary aria-label="Where to listen to Dragonfly"><span class="u">Spotify</span></summary><div class="menu"><a href="https://open.spotify.com/track/6TScGgwFhYTpp1AD2iz7QQ" rel="noopener">Spotify</a><a href="https://music.apple.com/us/album/dragonfly/6830450858" rel="noopener">Apple Music</a><a href="https://www.youtube.com/watch?v=5LAzm3qv7Lk" rel="noopener">YouTube</a><a href="https://tidal.com/track/575828909" rel="noopener">TIDAL</a></div></details></li>
+            <li><a class="row" href="https://open.spotify.com/album/5cUgPduiXyYyJaNWUkYRT9" data-spotify="https://open.spotify.com/album/5cUgPduiXyYyJaNWUkYRT9" data-apple="https://music.apple.com/us/album/highwater/6780957222" data-youtube="https://www.youtube.com/watch?v=-McNYq2SqAI" data-tidal="https://tidal.com/track/533368510" rel="noopener"><img src="/img/releases/xs/highwater.webp" width="480" height="480" alt="" decoding="async"><span class="n"><span class="title">Highwater</span><small class="label">WOLFMANWOOF</small></span></a><details class="drop"><summary aria-label="Where to listen to Highwater"><span class="u">Spotify</span></summary><div class="menu"><a href="https://open.spotify.com/album/5cUgPduiXyYyJaNWUkYRT9" rel="noopener">Spotify</a><a href="https://music.apple.com/us/album/highwater/6780957222" rel="noopener">Apple Music</a><a href="https://www.youtube.com/watch?v=-McNYq2SqAI" rel="noopener">YouTube</a><a href="https://tidal.com/track/533368510" rel="noopener">TIDAL</a></div></details></li>
+            <li><a class="row" href="https://open.spotify.com/album/6bQV8We6TvwaG73aCShgxS" data-spotify="https://open.spotify.com/album/6bQV8We6TvwaG73aCShgxS" data-apple="https://music.apple.com/us/album/shifter/6803920153" data-tidal="https://tidal.com/album/554373512" rel="noopener"><img src="/img/releases/xs/shifter.webp" width="480" height="480" alt="" decoding="async"><span class="n"><span class="title">Shifter EP</span><small class="label">Gregor Egan</small></span></a><details class="drop"><summary aria-label="Where to listen to Shifter EP"><span class="u">Spotify</span></summary><div class="menu"><a href="https://open.spotify.com/album/6bQV8We6TvwaG73aCShgxS" rel="noopener">Spotify</a><a href="https://music.apple.com/us/album/shifter/6803920153" rel="noopener">Apple Music</a><a href="https://tidal.com/album/554373512" rel="noopener">TIDAL</a></div></details></li>
+<!-- /build:links -->
+        </ul>
+    </section>
+</div>
+
+<script>
+// the switch above the rows. the choice stays in this browser (localStorage), nothing is sent anywhere.
+// a release that isn't on the picked platform keeps its usual link
+(function () {
+    var picker = document.querySelector('.picker'), buttons = [].slice.call(picker.querySelectorAll('button'));
+    var rows = [].slice.call(document.querySelectorAll('.links .row'));
+    rows.forEach(function (r) { r.home = r.href; r.u = r.parentNode.querySelector('.u'); r.word = r.u.textContent; });
+    function pick(key) {
+        buttons.forEach(function (b) { b.setAttribute('aria-pressed', b.dataset.on === key); });
+        var name = picker.querySelector('[data-on="' + key + '"]').textContent;
+        rows.forEach(function (r) {
+            var url = r.dataset[key];
+            r.href = url || r.home;
+            r.u.textContent = url ? name : r.word;
+        });
+    }
+    var saved = null;
+    try { saved = localStorage.getItem('as-platform'); } catch (e) {}
+    if (buttons.some(function (b) { return b.dataset.on === saved; })) pick(saved);
+    picker.parentNode.hidden = false;
+    picker.addEventListener('click', function (e) {
+        var b = e.target.closest('button');
+        if (!b) return;
+        pick(b.dataset.on);
+        try { localStorage.setItem('as-platform', b.dataset.on); } catch (e) {}
+    });
+
+    // dropdowns: one open at a time, closed by a tap outside, esc, or coming back to the page
+    var drops = [].slice.call(document.querySelectorAll('.drop'));
+    function close(but) { drops.forEach(function (d) { if (d !== but) d.open = false; }); }
+    document.addEventListener('click', function (e) { close(e.target.closest('.drop')); });
+    document.addEventListener('keydown', function (e) {
+        if (e.key !== 'Escape') return;
+        var open = document.querySelector('.drop[open]');
+        if (!open) return;
+        close();
+        open.querySelector('summary').focus();
+    });
+    window.addEventListener('pageshow', function () { close(); });
+})();
+</script>
+
+<nav class="exit">
+    <a href="/">Audiospatials</a>
+    <a href="/music">Music</a><a href="/studio">Studio</a><a href="https://vault.audiospatials.com/">Vault</a><a href="/about">About</a><a href="/contact">Contact</a>
+    <span class="spacer"></span>
+    <span class="copy">&copy; <span data-yr>2026</span> Audiospatials</span>
+</nav>
+<script>
+if (location.pathname.endsWith('.html')) history.replaceState(history.state, '', '/links' + location.search + location.hash);
+</script>
+<script src="/js/geo.js"></script>
+<script src="/js/nav.js"></script>
+<script src="/js/menu.js"></script>
+<script>document.querySelectorAll("[data-yr]").forEach(function(e){e.textContent=new Date().getFullYear()})</script>
+</body>
+</html>
